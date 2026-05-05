@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turquoise Auto Centre Ltd — Happiness is a Smooth Ride</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #12253d;
+    --turquoise: #00bcd4;
+    --turquoise-light: #4dd0e1;
+    --red: #c0392b;
+    --red-light: #e74c3c;
+    --white: #f8f9fa;
+    --gray: #8a9bb0;
+    --card-bg: #0f1e33;
+    --border: rgba(0,188,212,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--turquoise), var(--navy-mid));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .logo-text { line-height: 1; }
+  .logo-text strong {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    display: block;
+  }
+  .logo-text span {
+    font-size: 10px;
+    color: var(--turquoise);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .nav-links {
+    display: flex; gap: 6px; list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--white);
+    background: rgba(0,188,212,0.12);
+  }
+
+  .nav-cta {
+    background: var(--red) !important;
+    color: var(--white) !important;
+    padding: 8px 20px !important;
+    border-radius: 8px !important;
+  }
+  .nav-cta:hover { background: var(--red-light) !important; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 65% 40%, rgba(0,188,212,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 80% 80%, rgba(192,57,43,0.06) 0%, transparent 55%),
+      linear-gradient(180deg, #0a1628 0%, #0d1f36 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,188,212,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,188,212,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,188,212,0.1);
+    border: 1px solid rgba(0,188,212,0.3);
+    color: var(--turquoise);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--turquoise);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--turquoise);
+    display: block;
+  }
+
+  .hero-sub {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 420px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,57,43,0.35); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--turquoise); color: var(--turquoise); }
+
+  .hero-visual {
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(0,188,212,0.4); }
+  .stat-card:first-child { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(0,188,212,0.12), var(--card-bg)); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--turquoise);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 13px; color: var(--gray); }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--turquoise);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--turquoise);
+    border-radius: 2px;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 60px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 56px;
+  }
+
+  /* ── SERVICES ── */
+  #services { padding-top: 0; }
+
+  .services-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn.active {
+    color: var(--turquoise);
+    border-bottom-color: var(--turquoise);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--turquoise), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover {
+    border-color: rgba(0,188,212,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(0,188,212,0.1);
+    border: 1px solid rgba(0,188,212,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .service-items {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .service-items li {
+    font-size: 13px;
+    color: #b0c0d0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-items li::before {
+    content: '✓';
+    color: var(--turquoise);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* ── PRICING ── */
+  #pricing { border-top: 1px solid var(--border); }
+
+  .pricing-note {
+    background: rgba(0,188,212,0.08);
+    border: 1px solid rgba(0,188,212,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pricing-note span { font-size: 18px; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .price-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .price-card:hover {
+    border-color: rgba(0,188,212,0.3);
+    transform: translateY(-3px);
+  }
+  .price-card.featured {
+    border-color: var(--turquoise);
+    box-shadow: 0 0 40px rgba(0,188,212,0.12);
+  }
+
+  .price-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .price-header-icon { font-size: 22px; }
+  .price-header h3 { font-size: 16px; font-weight: 700; }
+  .price-header .badge {
+    margin-left: auto;
+    background: rgba(0,188,212,0.15);
+    color: var(--turquoise);
+    font-size: 10px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,188,212,0.3);
+  }
+
+  .price-rows { padding: 8px 0; }
+
+  .price-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 24px;
+    transition: background 0.2s;
+  }
+  .price-row:hover { background: rgba(255,255,255,0.03); }
+
+  .price-row-name {
+    font-size: 14px;
+    color: #cdd8e3;
+    flex: 1;
+  }
+  .price-row-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--turquoise);
+    white-space: nowrap;
+  }
+  .price-row-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 24px;
+  }
+
+  /* ── ABOUT ── */
+  #about { border-top: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .about-block {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+  .about-block:first-child { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(192,57,43,0.12), var(--card-bg)); }
+
+  .about-block-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--red-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .about-block-label { font-size: 12px; color: var(--gray); }
+
+  .clients-list {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-top: 24px;
+  }
+  .client-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #cdd8e3;
+  }
+  .client-item::before { content: '🤝'; font-size: 16px; }
+
+  /* ── CONTACT ── */
+  #contact { border-top: 1px solid var(--border); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: rgba(0,188,212,0.3); }
+
+  .contact-item-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(0,188,212,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .contact-item-label {
+    font-size: 11px;
+    color: var(--turquoise);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .contact-item-value {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .contact-item-value a {
+    color: var(--white);
+    text-decoration: none;
+  }
+  .contact-item-value a:hover { color: var(--turquoise); }
+
+  .contact-form {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .contact-form h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--turquoise); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--navy-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    max-width: 1196px;
+    margin: 0 auto;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--gray);
+  }
+  .footer-copy strong { color: var(--turquoise); }
+
+  .footer-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── DIVIDER ── */
+  .full-width-section {
+    max-width: 100%;
+    padding: 96px 48px;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .full-width-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-mid); border-radius: 3px; }
+
+  /* ── SCROLL ANIMATIONS ── */
+
+  /* Base hidden states */
+  .reveal {
+    opacity: 0;
+    transition-property: opacity, transform, filter;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-duration: 0.75s;
+    will-change: opacity, transform;
+  }
+
+  /* Variants */
+  .reveal-up       { transform: translateY(48px); }
+  .reveal-down     { transform: translateY(-32px); }
+  .reveal-left     { transform: translateX(-56px); }
+  .reveal-right    { transform: translateX(56px); }
+  .reveal-scale    { transform: scale(0.88); filter: blur(4px); }
+  .reveal-fade     { /* opacity only */ }
+
+  /* Stagger delays for child groups */
+  .reveal-delay-1  { transition-delay: 0.08s; }
+  .reveal-delay-2  { transition-delay: 0.16s; }
+  .reveal-delay-3  { transition-delay: 0.24s; }
+  .reveal-delay-4  { transition-delay: 0.32s; }
+  .reveal-delay-5  { transition-delay: 0.40s; }
+  .reveal-delay-6  { transition-delay: 0.48s; }
+
+  /* Visible state — added by JS */
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* Section heading underline wipe */
+  .heading-wipe {
+    position: relative;
+    display: inline-block;
+  }
+  .heading-wipe::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--turquoise), transparent);
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  }
+  .heading-wipe.visible::after { width: 100%; }
+
+  /* Number counter shimmer on scroll */
+  .count-up {
+    display: inline-block;
+    transition: color 0.4s;
+  }
+
+  /* Price row slide-in */
+  .price-row {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .price-card.visible .price-row {
+    opacity: 1;
+    transform: none;
+  }
+  .price-card.visible .price-row:nth-child(1)  { transition-delay: 0.05s; }
+  .price-card.visible .price-row:nth-child(3)  { transition-delay: 0.12s; }
+  .price-card.visible .price-row:nth-child(5)  { transition-delay: 0.19s; }
+  .price-card.visible .price-row:nth-child(7)  { transition-delay: 0.26s; }
+  .price-card.visible .price-row:nth-child(9)  { transition-delay: 0.33s; }
+
+  /* Nav bar entrance */
+  nav {
+    animation: navSlideDown 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes navSlideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+
+  /* Progress bar on scroll */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--turquoise), var(--red));
+    z-index: 200;
+    transition: width 0.1s linear;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Floating WhatsApp hint pulse */
+  @keyframes floatPulse {
+    0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 4px 24px rgba(0,188,212,0.3); }
+    50%       { transform: translateY(-6px) scale(1.04); box-shadow: 0 12px 32px rgba(0,188,212,0.5); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }
+    .hero-visual { display: none; }
+    section { padding: 64px 20px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+    .full-width-section { padding: 64px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">🔧</div>
+    <div class="logo-text">
+      <strong>TURQUOISE AUTO</strong>
+      <span>Centre Ltd</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="home" style="min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; padding-top:72px;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content" style="max-width:1100px; margin:0 auto; padding:0 48px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; position:relative; z-index:2; width:100%;">
+    <div>
+      <div class="hero-tag reveal reveal-up">JUJA, KIAMBU COUNTY · EST. 2026</div>
+      <h1 class="reveal reveal-up reveal-delay-1">HAPPINESS IS A<em>SMOOTH RIDE</em></h1>
+      <p class="hero-sub reveal reveal-up reveal-delay-2">Certified technicians, modern diagnostics, and full-spectrum auto care — from panel beating to precision engine work. Same-day service. WhatsApp updates. No guesswork.</p>
+      <div class="hero-actions reveal reveal-up reveal-delay-3">
+        <a href="#services" class="btn-primary">🔍 Explore Services</a>
+        <a href="#contact" class="btn-outline">📞 Book Appointment</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-right reveal-delay-2">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">360°</div>
+          <div class="stat-label">Full-Spectrum Auto Care — Body, Mechanical, Electrical & Tyres</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1.5km</div>
+          <div class="stat-label">From Thika Superhighway</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Major Corporate & Insurance Partners</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div style="background: var(--navy);">
+<section id="services">
+  <div class="section-tag reveal reveal-up">What We Do</div>
+  <h2 class="reveal reveal-up reveal-delay-1 heading-wipe">OUR SERVICES</h2>
+  <p class="section-desc reveal reveal-up reveal-delay-2">Comprehensive automotive care under one roof. From accident repair to routine maintenance — our certified team handles it all.</p>
+
+  <div class="services-tabs reveal reveal-up reveal-delay-3">
+    <button class="tab-btn active" onclick="showTab('bodywork')">🚗 Body Work</button>
+    <button class="tab-btn" onclick="showTab('mechanical')">⚙️ Vehicle Services</button>
+    <button class="tab-btn" onclick="showTab('tyres')">🔄 Tyre Centre</button>
+    <button class="tab-btn" onclick="showTab('carwash')">💧 Car Wash</button>
+    <button class="tab-btn" onclick="showTab('spares')">🛒 Spares Shop</button>
+    <button class="tab-btn" onclick="showTab('other')">🔩 Other Services</button>
+  </div>
+
+  <div id="tab-bodywork" class="tab-panel active">
+    <div class="services-grid">
+      <div class="service-card reveal reveal-up">
+        <div class="service-icon">🎨</div>
+        <h3>Computerized Spray Painting</h3>
+        <p>Factory-accurate colour matching using computerised mixing systems for a seamless finish.</p>
+        <ul class="service-items">
+          <li>Full vehicle resprays</li>
+          <li>Spot / panel repaints</li>
+          <li>Computerised colour matching</li>
+          <li>Clear coat finishing</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-up reveal-delay-1">
+        <div class="service-icon">🔨</div>
+        <h3>Panel Beating</h3>
+        <p>We restore minor and major accident damage, bringing vehicles back to their original shape and value.</p>
+        <ul class="service-items">
+          <li>Minor dent & scratch repair</li>
+          <li>Major collision restoration</li>
+          <li>Frame straightening</li>
+          <li>Insurance claim work</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-up reveal-delay-2">
+        <div class="service-icon">🪟</div>
+        <h3>Windscreen Services</h3>
+        <p>Expert windscreen repair and full replacement with quality glass for all vehicle models.</p>
+        <ul class="service-items">
+          <li>Chip & crack repair</li>
+          <li>Full windscreen replacement</li>
+          <li>Rear & side glass</li>
+          <li>Seal & adhesive work</li>
+        </ul>
+      </div>
+      <div class="service-card reveal reveal-up reveal-delay-3">
+        <div class="service-icon">✨</div>
+        <h3>Buffing & Polishing</h3>
+        <p>Machine buffing to remove oxidation, swirl marks, and surface scratches for a showroom shine.</p>
+        <ul class="service-items">
+          <li>Machine buffing</li>
+          <li>Scratch removal</li>
+          <li>Paint protection</li>
+          <li>Gloss enhancement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-mechanical" class="tab-panel">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Mechanical Repairs</h3>
+        <p>Full mechanical diagnostics and repair for all vehicle makes and models.</p>
+        <ul class="service-items">
+          <li>Engine overhaul & repair</li>
+          <li>Transmission service</li>
+          <li>Suspension & steering</li>
+          <li>Brake system repair</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Electrical Repairs</h3>
+        <p>Advanced electrical diagnostics and repairs using modern scan tools.</p>
+        <ul class="service-items">
+          <li>ECU diagnostics</li>
+          <li>Wiring & fuse repair</li>
+          <li>Lighting systems</li>
+          <li>Battery & alternator</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛠️</div>
+        <h3>Routine Maintenance</h3>
+        <p>Scheduled service to keep your vehicle running at peak performance and efficiency.</p>
+        <ul class="service-items">
+          <li>Oil & filter change</li>
+          <li>Air cleaner replacement</li>
+          <li>Spark plugs</li>
+          <li>Brake pads & fluid</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-tyres" class="tab-panel">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔄</div>
+        <h3>Wheel Alignment</h3>
+        <p>Computerised wheel alignment to extend tyre life and improve handling.</p>
+        <ul class="service-items">
+          <li>4-wheel alignment</li>
+          <li>Steering geometry check</li>
+          <li>Camber & toe adjustment</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚖️</div>
+        <h3>Wheel Balancing</h3>
+        <p>Dynamic balancing to eliminate vibration and ensure a smooth, comfortable drive.</p>
+        <ul class="service-items">
+          <li>Dynamic balancing</li>
+          <li>Weight placement</li>
+          <li>Run-flat tyre service</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛞</div>
+        <h3>Tyre Sales & Repair</h3>
+        <p>New tyres for all vehicle types plus puncture repair and greasing services.</p>
+        <ul class="service-items">
+          <li>New tyre supply & fitting</li>
+          <li>Puncture repair</li>
+          <li>Tyre rotation</li>
+          <li>Greasing service</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-carwash" class="tab-panel">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💧</div>
+        <h3>Car Wash</h3>
+        <p>Professional exterior and interior cleaning to keep your vehicle spotless.</p>
+        <ul class="service-items">
+          <li>Exterior hand wash</li>
+          <li>Interior vacuuming</li>
+          <li>Dashboard & trim clean</li>
+          <li>Underwash / underbody</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Detailing & Buffing</h3>
+        <p>Full vehicle detailing for that factory-fresh look inside and out.</p>
+        <ul class="service-items">
+          <li>Full detail package</li>
+          <li>Waxing & sealing</li>
+          <li>Tyre shine dressing</li>
+          <li>Engine bay cleaning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-spares" class="tab-panel">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>Spare Parts Shop</h3>
+        <p>Genuine and quality aftermarket parts stocked for all major vehicle models.</p>
+        <ul class="service-items">
+          <li>Toyota</li>
+          <li>Nissan</li>
+          <li>Mazda</li>
+          <li>Ford</li>
+          <li>Mercedes-Benz</li>
+          <li>Isuzu</li>
+        </ul>
+      </div>
+      <div class="service-card" style="background: linear-gradient(135deg, rgba(0,188,212,0.08), var(--card-bg));">
+        <div class="service-icon" style="background: rgba(0,188,212,0.2);">📦</div>
+        <h3>Parts Ordering</h3>
+        <p>Can't find what you need? We source parts on request for any make or model.</p>
+        <ul class="service-items">
+          <li>Special order available</li>
+          <li>Genuine OEM parts</li>
+          <li>Quality aftermarket</li>
+          <li>Fast turnaround</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-other" class="tab-panel">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔩</div>
+        <h3>Bearing & Bush Pressing</h3>
+        <p>Precision pressing of wheel bearings and suspension bushes using hydraulic equipment.</p>
+        <ul class="service-items">
+          <li>Wheel bearing press</li>
+          <li>Suspension bush fitting</li>
+          <li>Ball joint replacement</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏎️</div>
+        <h3>Speed Governor Fitting</h3>
+        <p>NTSA-compliant speed governor installation and calibration for PSVs and commercial vehicles.</p>
+        <ul class="service-items">
+          <li>Approved device fitting</li>
+          <li>Calibration</li>
+          <li>Compliance certificate</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔥</div>
+        <h3>Welding</h3>
+        <p>Arc and MIG welding for exhaust repairs, chassis work, and custom fabrication.</p>
+        <ul class="service-items">
+          <li>Exhaust welding</li>
+          <li>Chassis repair</li>
+          <li>Custom fabrication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PRICING -->
+<div class="full-width-section" id="pricing">
+<div class="full-width-inner">
+  <div class="section-tag reveal reveal-up">Transparent Pricing</div>
+  <h2 class="reveal reveal-up reveal-delay-1 heading-wipe">CLEAR RATES, NO SURPRISES</h2>
+  <p class="section-desc reveal reveal-up reveal-delay-2">Indicative pricing for our most popular services. Final quotes depend on vehicle model and condition. All prices in KES.</p>
+
+  <div class="pricing-note reveal reveal-scale reveal-delay-3">
+    <span>ℹ️</span>
+    Prices shown are estimates. Contact us for a precise quote on your specific vehicle. Insurance claims handled on your behalf.
+  </div>
+
+  <div class="pricing-grid">
+
+    <div class="price-card featured reveal reveal-up">
+      <div class="price-header">
+        <span class="price-header-icon">⚙️</span>
+        <h3>Routine Maintenance</h3>
+        <span class="badge">POPULAR</span>
+      </div>
+      <div class="price-rows">
+        <div class="price-row">
+          <span class="price-row-name">Engine Oil Change (+ filter)</span>
+          <span class="price-row-price">KES 2,500+</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Air Filter Replacement</span>
+          <span class="price-row-price">KES 800–1,500</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Spark Plugs (set of 4)</span>
+          <span class="price-row-price">KES 2,000–5,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Brake Pads (per axle)</span>
+          <span class="price-row-price">KES 3,500–7,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Full Service Package</span>
+          <span class="price-row-price">KES 8,000+</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-card reveal reveal-up reveal-delay-1">
+      <div class="price-header">
+        <span class="price-header-icon">🛞</span>
+        <h3>Tyre Centre</h3>
+      </div>
+      <div class="price-rows">
+        <div class="price-row">
+          <span class="price-row-name">Puncture Repair</span>
+          <span class="price-row-price">KES 300–500</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Wheel Balancing (per wheel)</span>
+          <span class="price-row-price">KES 300–500</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Wheel Alignment (4-wheel)</span>
+          <span class="price-row-price">KES 2,000–3,500</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Greasing Service</span>
+          <span class="price-row-price">KES 500–1,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">New Tyres (per tyre)</span>
+          <span class="price-row-price">KES 6,500+</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-card reveal reveal-up reveal-delay-2">
+      <div class="price-header">
+        <span class="price-header-icon">🎨</span>
+        <h3>Body Work</h3>
+      </div>
+      <div class="price-rows">
+        <div class="price-row">
+          <span class="price-row-name">Minor Dent Repair</span>
+          <span class="price-row-price">KES 3,000–8,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Panel Respray (per panel)</span>
+          <span class="price-row-price">KES 8,000–15,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Full Vehicle Respray</span>
+          <span class="price-row-price">KES 60,000+</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Windscreen Repair (chip)</span>
+          <span class="price-row-price">KES 1,500–3,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Windscreen Replacement</span>
+          <span class="price-row-price">KES 12,000+</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-card reveal reveal-up reveal-delay-3">
+      <div class="price-header">
+        <span class="price-header-icon">💧</span>
+        <h3>Car Wash & Detailing</h3>
+      </div>
+      <div class="price-rows">
+        <div class="price-row">
+          <span class="price-row-name">Basic Exterior Wash</span>
+          <span class="price-row-price">KES 500–800</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Full Interior & Exterior</span>
+          <span class="price-row-price">KES 1,500–2,500</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Underwash / Underbody</span>
+          <span class="price-row-price">KES 800–1,200</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Machine Buffing & Polish</span>
+          <span class="price-row-price">KES 4,000–8,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Full Detail Package</span>
+          <span class="price-row-price">KES 8,000–15,000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-card reveal reveal-up reveal-delay-4">
+      <div class="price-header">
+        <span class="price-header-icon">🔩</span>
+        <h3>Other Services</h3>
+      </div>
+      <div class="price-rows">
+        <div class="price-row">
+          <span class="price-row-name">Bearing Pressing (per bearing)</span>
+          <span class="price-row-price">KES 1,500–3,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Bush Pressing (per bush)</span>
+          <span class="price-row-price">KES 800–1,500</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Speed Governor Fitting</span>
+          <span class="price-row-price">KES 5,000–8,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Welding (per job)</span>
+          <span class="price-row-price">KES 1,000–5,000</span>
+        </div>
+        <div class="price-row-divider"></div>
+        <div class="price-row">
+          <span class="price-row-name">Diagnostics Scan</span>
+          <span class="price-row-price">KES 1,000–2,000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag reveal reveal-left">About Us</div>
+      <h2 class="reveal reveal-left reveal-delay-1 heading-wipe">YOUR TRUSTED AUTO PARTNER</h2>
+      <p style="color: var(--gray); font-size:15px; line-height:1.8; margin-bottom:20px;" class="reveal reveal-left reveal-delay-2">
+        Located in Juja just 1.5 km from the Thika Superhighway, Turquoise Auto Centre Ltd delivers exceptional automotive services backed by certified technicians and modern diagnostic equipment.
+      </p>
+      <p style="color: var(--gray); font-size:15px; line-height:1.8; margin-bottom:32px;" class="reveal reveal-left reveal-delay-3">
+        We serve insurance companies, government institutions, corporates, parastatals, and individual vehicle owners — all with the same commitment to transparency, precision, and care.
+      </p>
+      <div class="section-tag reveal reveal-up reveal-delay-3">Esteemed Partners & Clients</div>
+      <div class="clients-list">
+        <div class="client-item reveal reveal-left reveal-delay-3">Occidental Insurance Company Ltd</div>
+        <div class="client-item reveal reveal-left reveal-delay-4">Geminia Insurance Company Ltd</div>
+        <div class="client-item reveal reveal-left reveal-delay-5">Kenyatta University</div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-block reveal reveal-scale">
+        <div class="about-block-num">100%</div>
+        <div class="about-block-label">Commitment to Customer Satisfaction & Transparency</div>
+      </div>
+      <div class="about-block reveal reveal-scale reveal-delay-1">
+        <div class="about-block-num" style="color: var(--turquoise);">Same</div>
+        <div class="about-block-label">Day Service Available</div>
+      </div>
+      <div class="about-block reveal reveal-scale reveal-delay-2">
+        <div class="about-block-num" style="color: var(--turquoise);">📱</div>
+        <div class="about-block-label">WhatsApp Status Updates</div>
+      </div>
+      <div class="about-block reveal reveal-scale reveal-delay-3">
+        <div class="about-block-num" style="color: var(--red-light);">🏅</div>
+        <div class="about-block-label">Certified Technicians</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="full-width-section">
+<div class="full-width-inner" id="contact">
+  <div class="section-tag reveal reveal-up">Get In Touch</div>
+  <h2 class="reveal reveal-up reveal-delay-1 heading-wipe">BOOK A SERVICE</h2>
+  <p class="section-desc reveal reveal-up reveal-delay-2">Reach out via phone, email, or fill in the form and we'll get back to you promptly.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item reveal reveal-left">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone / WhatsApp</div>
+          <div class="contact-item-value"><a href="tel:+254116967804">+254 116 967804</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-left reveal-delay-1">
+        <div class="contact-item-icon">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:turquoiseautocentreltd@gmail.com">turquoiseautocentreltd@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-left reveal-delay-2">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Juja, Opposite St. Peter's School<br><span style="font-size:13px; color:var(--gray);">1.5 km from Thika Superhighway — Take Exit 15 from Nairobi</span></div>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-left reveal-delay-3">
+        <div class="contact-item-icon">🕒</div>
+        <div>
+          <div class="contact-item-label">Working Hours</div>
+          <div class="contact-item-value">Mon – Sat: 7:30 AM – 6:00 PM<br><span style="font-size:13px; color:var(--gray);">Sunday: By appointment</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-right reveal-delay-1">
+      <h3>Request a Service</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+254 ...">
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Body Work / Panel Beating</option>
+          <option>Spray Painting</option>
+          <option>Windscreen Repair / Replacement</option>
+          <option>Mechanical Repair</option>
+          <option>Electrical Repair</option>
+          <option>Routine Maintenance / Service</option>
+          <option>Wheel Alignment & Balancing</option>
+          <option>Tyre Supply & Fitting</option>
+          <option>Car Wash / Detailing</option>
+          <option>Speed Governor Fitting</option>
+          <option>Welding</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Vehicle Make & Model</label>
+        <input type="text" placeholder="e.g. Toyota Premio 2018">
+      </div>
+      <div class="form-group">
+        <label>Additional Details</label>
+        <textarea placeholder="Describe the issue or service needed..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="alert('Thank you! We will contact you via WhatsApp shortly.')">
+        📱 Send via WhatsApp Enquiry
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">
+    © 2026 <strong>Turquoise Auto Centre Ltd</strong> · Juja, Kiambu County · Reg. #023857
+  </div>
+  <div class="footer-tagline">HAPPINESS IS A SMOOTH RIDE</div>
+</footer>
+
+<script>
+  /* ── TAB SWITCHER ── */
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    // Re-trigger reveal for newly shown cards
+    document.querySelectorAll('#tab-' + id + ' .reveal').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 60);
+    });
+  }
+
+  /* ── SCROLL PROGRESS BAR ── */
+  const progressBar = document.getElementById('scroll-progress');
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+  }
+
+  /* ── INTERSECTION OBSERVER FOR REVEAL ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Don't unobserve heading-wipe so underline stays
+        if (!entry.target.classList.contains('heading-wipe')) {
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -48px 0px'
+  });
+
+  // Observe all reveal elements
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── ACTIVE NAV ON SCROLL ── */
+  const navSections = ['home','services','pricing','about','contact'];
+
+  function updateNav() {
+    const pos = window.scrollY + 100;
+    navSections.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.offsetTop <= pos && el.offsetTop + el.offsetHeight > pos) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }
+
+  /* ── NAV BACKGROUND INTENSITY ON SCROLL ── */
+  const nav = document.querySelector('nav');
+  function updateNavBg() {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,22,40,0.98)';
+      nav.style.boxShadow = '0 2px 24px rgba(0,0,0,0.4)';
+    } else {
+      nav.style.background = 'rgba(10,22,40,0.92)';
+      nav.style.boxShadow = 'none';
+    }
+  }
+
+  /* ── SCROLL EVENT (batched) ── */
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateProgress();
+        updateNav();
+        updateNavBg();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  /* ── HERO PARALLAX GRID ── */
+  const heroGrid = document.querySelector('.hero-grid');
+  window.addEventListener('scroll', () => {
+    if (heroGrid) {
+      heroGrid.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+    }
+  }, { passive: true });
+
+  /* ── STAGGER service cards when tab is first shown ── */
+  // Trigger initial tab cards on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.tab-panel.active .reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+  });
+</script>
+</body>
+</html>
